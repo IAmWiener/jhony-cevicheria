@@ -1,0 +1,3317 @@
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mar & Sabor - Restaurante de Comida Marina</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        @keyframes slide-in-left {
+            from { opacity: 0; transform: translateX(-80px) rotate(-5deg); }
+            to { opacity: 1; transform: translateX(0) rotate(0deg); }
+        }
+        
+        @keyframes slide-in-right {
+            from { opacity: 0; transform: translateX(80px) rotate(5deg); }
+            to { opacity: 1; transform: translateX(0) rotate(0deg); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.6); }
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+            }
+            50% { 
+                transform: scale(1.1); 
+                box-shadow: 0 0 0 10px rgba(245, 158, 11, 0);
+            }
+        }
+        
+        @keyframes drawLine {
+            from {
+                height: 0;
+            }
+            to {
+                height: 100%;
+            }
+        }
+        
+        @keyframes popIn {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fade-in 1.2s ease-out forwards;
+        }
+        
+        .animate-fade-in-delay {
+            animation: fade-in 1.2s ease-out 0.4s forwards, float 3s ease-in-out 2s infinite;
+        }
+        
+        .animate-fade-in-delay-2 {
+            animation: fade-in 1.2s ease-out 0.8s forwards, pulse-glow 2s ease-in-out 3s infinite;
+        }
+        
+        .slide-in-left {
+            opacity: 0;
+            animation: slide-in-left 0.8s ease-out forwards;
+        }
+        
+        .slide-in-right {
+            opacity: 0;
+            animation: slide-in-right 0.8s ease-out forwards;
+        }
+        
+        /* Timeline Styles */
+        .timeline-line {
+            animation: drawLine 2s ease-in-out;
+        }
+        
+        .timeline-dot {
+            animation: popIn 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .timeline-item:nth-child(1) .timeline-dot {
+            animation-delay: 0.1s;
+        }
+        
+        .timeline-item:nth-child(2) .timeline-dot {
+            animation-delay: 0.3s;
+        }
+        
+        .timeline-item:nth-child(3) .timeline-dot {
+            animation-delay: 0.5s;
+        }
+        
+        .timeline-item:nth-child(4) .timeline-dot {
+            animation-delay: 0.7s;
+        }
+        
+        .timeline-item:nth-child(5) .timeline-dot {
+            animation-delay: 0.9s;
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        .section-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+        
+        .section-animate.animate-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+        
+        .section-animate.visible {
+            opacity: 1 !important;
+            transform: translateY(0) translateX(0) !important;
+        }
+        
+        /* Optimized section animations */
+        #nosotros.visible {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        #historia.visible {
+            animation: fadeInRight 0.8s ease-out forwards;
+        }
+        
+        #carta.visible {
+            animation: fadeInScale 0.8s ease-out forwards;
+        }
+        
+        #galeria.visible {
+            animation: fadeInLeft 0.8s ease-out forwards;
+        }
+        
+        #testimonios.visible {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        #equipo.visible {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        #vision.visible {
+            animation: fadeInScale 0.8s ease-out forwards;
+        }
+        
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            0% {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Estilos para video de fondo */
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-video {
+                object-fit: cover;
+                min-width: 100vw;
+                min-height: 100vh;
+            }
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        html::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+        
+        body {
+            overflow-x: hidden;
+            max-width: 100vw;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        body::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+        
+        /* Ocultar todos los scrollbars */
+        *::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+        
+        * {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        section {
+            overflow-x: hidden;
+        }
+        
+        /* Menú minimalista */
+        .menu-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .menu-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .menu-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: scale(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .menu-btn:hover::before {
+            left: 100%;
+        }
+        
+        .menu-btn:hover::after {
+            transform: scale(1);
+        }
+        
+        .menu-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+        }
+        
+        .menu-btn:active {
+            transform: translateY(-1px) scale(1.02);
+            transition: all 0.1s ease;
+        }
+
+        /* Carta estilo libro multipágina */
+        .book-container {
+            perspective: 1500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 700px;
+            padding: 20px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: visible;
+        }
+        
+        @media (max-width: 768px) {
+            .book-container {
+                padding: 10px 15px;
+                min-height: 650px;
+                max-width: 100vw;
+                box-sizing: border-box;
+            }
+        }
+        
+        .book {
+            position: relative;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 800px;
+            height: 650px;
+            min-height: 600px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            .book {
+                height: 700px;
+                min-height: 650px;
+                border: 1px solid #e5e7eb;
+                margin: 0 5px;
+                width: calc(100vw - 30px);
+                max-width: 400px;
+            }
+            
+            .menu-section {
+                padding: 25px 30px !important;
+                font-size: 14px;
+            }
+            
+            .menu-section h3 {
+                font-size: 1.75rem !important;
+                margin-bottom: 1rem !important;
+            }
+            
+            .menu-item h4 {
+                font-size: 0.9rem !important;
+            }
+            
+            .menu-item .text-xl {
+                font-size: 0.9rem !important;
+            }
+            
+            .book-nav {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+                background: rgba(59, 130, 246, 0.9) !important;
+                opacity: 1 !important;
+            }
+            
+            .book-nav.prev {
+                left: -25px;
+            }
+            
+            .book-nav.next {
+                right: -25px;
+            }
+        }
+        
+        .book-pages {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .book-page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            transition: opacity 0.3s ease;
+            opacity: 0;
+            overflow: hidden;
+        }
+        
+        .book-page.active {
+            opacity: 1;
+            z-index: 10;
+        }
+        
+        .book-page::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            bottom: 20px;
+            width: 1px;
+            background: #e5e7eb;
+        }
+        
+        .menu-section {
+            padding: 30px 35px 30px 45px;
+            position: relative;
+            height: 100%;
+            overflow-y: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        
+        .menu-item {
+            position: relative;
+            padding: 12px 0;
+            border-bottom: 1px solid #f3f4f6;
+            transition: background-color 0.2s ease;
+        }
+        
+        .menu-item:hover {
+            background: #f9fafb;
+        }
+        
+        .price-line {
+            flex: 1;
+            height: 1px;
+            border-bottom: 1px dotted #d1d5db;
+            margin: 0 8px;
+            align-self: center;
+        }
+        
+        /* Controles de navegación del libro */
+        .book-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(37, 99, 235, 0.9));
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            z-index: 1000;
+            opacity: 0.8;
+            backdrop-filter: blur(10px);
+        }
+        
+        .book-nav::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(37, 99, 235, 0.3));
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .book-nav:hover {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 1), rgba(29, 78, 216, 1));
+            transform: translateY(-50%) scale(1.2) rotateZ(5deg);
+            opacity: 1;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+        }
+        
+        .book-nav:hover::before {
+            opacity: 1;
+        }
+        
+        .book-nav:active {
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .book-nav.prev {
+            left: -14px;
+            display: flex !important;
+        }
+        
+        .book-nav.next {
+            right: -14px;
+            display: flex !important;
+        }
+        
+        @media (max-width: 768px) {
+            .book-nav.prev {
+                left: 10px;
+            }
+            
+            .book-nav.next {
+                right: 10px;
+            }
+        }
+        
+        .page-indicator {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+        
+        .page-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.3);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            border: 2px solid transparent;
+        }
+        
+        .page-dot::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.2));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .page-dot:hover {
+            background: rgba(59, 130, 246, 0.6);
+            transform: scale(1.1);
+        }
+        
+        .page-dot:hover::before {
+            opacity: 1;
+        }
+        
+        .page-dot.active {
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            transform: scale(1.4);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+        }
+        
+        .page-dot.active::before {
+            opacity: 1;
+        }
+        
+        /* Estilos del carrusel de galería */
+        .gallery-carousel-container {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Controles para móvil únicamente */
+        .mobile-gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(59, 130, 246, 0.9);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            z-index: 10;
+        }
+        
+        .mobile-gallery-nav:hover {
+            background: rgba(30, 64, 175, 1);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .mobile-gallery-prev {
+            left: 15px;
+        }
+        
+        .mobile-gallery-next {
+            right: 15px;
+        }
+        
+        .mobile-gallery-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+            padding: 10px;
+        }
+        
+        .mobile-gallery-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .mobile-gallery-dot.active {
+            background: #3b82f6;
+            transform: scale(1.3);
+            border-color: #1e40af;
+        }
+        
+        /* Estilos del carrusel de equipo */
+        .team-carousel-container {
+            position: relative;
+        }
+        
+        .team-carousel {
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .team-carousel > div {
+            flex: 0 0 320px;
+            scroll-snap-align: start;
+        }
+        
+        @media (min-width: 768px) {
+            .team-carousel {
+                overflow: visible;
+                scroll-snap-type: none;
+            }
+            
+            .team-carousel > div {
+                flex: none;
+            }
+        }
+        
+        .team-controls {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .team-nav {
+            background: rgba(59, 130, 246, 0.9);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .team-nav:hover {
+            background: rgba(30, 64, 175, 1);
+        }
+        
+        .team-indicators {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .team-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .team-dot.active {
+            background: #3b82f6;
+        }
+        
+        /* Ocultar scrollbar del carrusel de equipo */
+        .team-carousel::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Asegurar contenido completamente nítido y centrado */
+        body, html {
+            opacity: 1 !important;
+        }
+        
+        .section-animate,
+        .section-animate * {
+            opacity: 1 !important;
+            transform: translateX(0) !important;
+        }
+        
+        /* Centrado perfecto para todas las secciones */
+        section {
+            display: block;
+            width: 100%;
+        }
+        
+        /* Centrado uniforme mejorado */
+        .container {
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Asegurar contenido nítido */
+        body {
+            opacity: 1 !important;
+        }
+        
+        .section-animate.visible {
+            opacity: 1 !important;
+        }
+        
+        /* Centrado uniforme */
+        .container {
+            max-width: 1280px !important;
+            margin: 0 auto;
+        }
+        
+        /* Asegurar que el contenido principal sea nítido */
+        body, main, section:not(.section-animate), 
+        .section-animate.visible {
+            opacity: 1 !important;
+        }
+        
+        /* Centrado uniforme para todas las secciones */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            overflow-x: hidden;
+            box-sizing: border-box;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                max-width: 100vw;
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+        }
+
+        /* Galería de imágenes - Sin movimiento */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            min-height: 250px;
+        }
+        
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            z-index: 2;
+            transition: left 0.6s ease;
+        }
+
+        .gallery-item:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gallery-item:hover::before {
+            left: 100%;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            opacity: 1;
+        }
+
+        .gallery-item:hover img {
+            filter: brightness(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%, rgba(255, 255, 255, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .gallery-overlay::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 50%, transparent 100%);
+            transform: translateX(-100%) skewX(-15deg);
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-item:hover .gallery-overlay::before {
+            transform: translateX(250%) skewX(-15deg);
+        }
+        
+        /* Hide zoom icons */
+        .gallery-overlay i {
+            display: none;
+        }
+        
+        /* Galería desktop - Collage completo */
+        .gallery-desktop {
+            display: block;
+        }
+        
+        .gallery-mobile {
+            display: none;
+            position: relative;
+            padding: 40px 20px;
+        }
+        
+        .mobile-gallery-carousel {
+            position: relative;
+            overflow: hidden;
+                                    width: 95%;
+            max-width: 320px;
+            height: 280px;
+            margin: 0 auto;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .mobile-gallery-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .mobile-gallery-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mobile-gallery-slide.active {
+            display: flex;
+        }
+        
+        .mobile-gallery-slide .gallery-item {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .mobile-gallery-slide .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 12px;
+        }
+        
+        .mobile-gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(37, 99, 235, 0.9);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 30;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.5);
+        }
+        
+        .mobile-gallery-nav:hover {
+            background: rgba(29, 78, 216, 1);
+            transform: translateY(-50%) scale(1.15);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+        }
+        
+        .mobile-gallery-nav:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+        
+        .mobile-gallery-prev {
+            left: 10px;
+        }
+        
+        .mobile-gallery-next {
+            right: 10px;
+        }
+        
+        .mobile-gallery-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 8px;
+        }
+        
+        .mobile-gallery-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .mobile-gallery-dot.active {
+            background: #3b82f6;
+        }
+        
+        .gallery-desktop {
+            display: block;
+        }
+        
+        /* Galería Móvil - Ajustes responsivos */
+        .gallery-mobile {
+            display: none;
+            width: 100%;
+            padding: 20px 0;
+        }
+        
+        @media (max-width: 767px) {
+            .gallery-desktop {
+                display: none !important;
+            }
+            
+            .gallery-mobile {
+                display: block !important;
+                padding: 20px;
+            }
+            
+            .mobile-gallery-carousel {
+                width: 100% !important;
+                max-width: calc(100vw - 40px) !important;
+                height: 250px !important;
+                margin: 0 auto !important;
+                border-radius: 12px !important;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.1) !important;
+                background: white !important;
+            }
+            
+            .mobile-gallery-slide .gallery-item {
+                width: 100% !important;
+                height: 100% !important;
+                border-radius: 0 !important;
+            }
+            
+            .mobile-gallery-slide .gallery-item img {
+                width: 100% !important;
+                height: 100% !important;
+                object-fit: cover !important;
+                object-position: center !important;
+            }
+            
+            .mobile-gallery-nav {
+                width: 35px !important;
+                height: 35px !important;
+                font-size: 12px !important;
+                background: rgba(0,0,0,0.5) !important;
+                color: white !important;
+            }
+            
+            .mobile-gallery-prev {
+                left: 5px !important;
+            }
+            
+            .mobile-gallery-next {
+                right: 5px !important;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .gallery-desktop {
+                display: block !important;
+            }
+            
+            .gallery-mobile {
+                display: none !important;
+            }
+        }
+        
+
+        
+        @media (max-width: 768px) {
+            .gallery-grid {
+                max-width: calc(100vw - 32px);
+                padding: 0 8px;
+            }
+        }
+        
+        .gallery-item {
+            min-height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+
+        /* Galería Grid Responsivo - Más ancha y elegante */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 90%;
+        }
+
+        /* Grid específico para desktop - Limpio y elegante */
+        @media (min-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(4, 1fr);
+                grid-template-rows: repeat(3, 280px);
+                gap: 20px;
+            }
+            
+            /* Distribución elegante sin bordes */
+            .gallery-item:nth-child(1) { grid-column: span 1; grid-row: span 1; }
+            .gallery-item:nth-child(2) { grid-column: span 1; grid-row: span 1; }
+            .gallery-item:nth-child(3) { grid-column: span 2; grid-row: span 2; } /* Grande central */
+            .gallery-item:nth-child(4) { grid-column: span 1; grid-row: span 1; }
+            .gallery-item:nth-child(5) { grid-column: span 1; grid-row: span 2; } /* Vertical */
+            .gallery-item:nth-child(6) { grid-column: span 1; grid-row: span 1; }
+            .gallery-item:nth-child(7) { grid-column: span 1; grid-row: span 1; }
+            .gallery-item:nth-child(8) { grid-column: span 1; grid-row: span 1; }
+            .gallery-item:nth-child(9) { grid-column: span 2; grid-row: span 1; } /* Horizontal */
+            .gallery-item:nth-child(10) { grid-column: span 1; grid-row: span 1; }
+            .gallery-item:nth-child(11) { grid-column: span 1; grid-row: span 1; }
+        }
+
+        /* Tablet */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 767px) {
+            .gallery-grid {
+                display: none !important;
+            }
+            
+            .gallery-mobile {
+                display: block !important;
+                text-align: center;
+                padding: 20px !important;
+            }
+            
+            .mobile-gallery-carousel {
+                width: 100% !important;
+                max-width: 320px !important;
+                height: 280px !important;
+                margin: 0 auto !important;
+                border-radius: 16px !important;
+                position: relative !important;
+            }
+            
+            .mobile-gallery-slide .gallery-item {
+                width: 100% !important;
+                height: 100% !important;
+                border-radius: 16px !important;
+                overflow: hidden !important;
+            }
+            
+            .mobile-gallery-slide .gallery-item img {
+                width: 100% !important;
+                height: 100% !important;
+                object-fit: cover !important;
+                object-position: center !important;
+            }
+            
+            .mobile-gallery-nav {
+                width: 40px !important;
+                height: 40px !important;
+                font-size: 14px !important;
+                background: rgba(0,0,0,0.7) !important;
+                color: white !important;
+                border: none !important;
+                border-radius: 50% !important;
+            }
+            
+            .mobile-gallery-prev {
+                left: 10px !important;
+            }
+            
+            .mobile-gallery-next {
+                right: 10px !important;
+            }
+            
+            .mobile-gallery-indicators {
+                display: flex !important;
+                justify-content: center !important;
+                margin-top: 15px !important;
+                gap: 8px !important;
+            }
+            
+            .mobile-gallery-dot {
+                width: 10px !important;
+                height: 10px !important;
+                border-radius: 50% !important;
+                background: #ccc !important;
+                cursor: pointer !important;
+                transition: all 0.3s ease !important;
+            }
+            
+            .mobile-gallery-dot.active {
+                background: #3B82F6 !important;
+                transform: scale(1.2) !important;
+            }
+        }
+        
+        /* Fin ajustes carrusel móvil */
+
+        /* Carrusel de testimonios */
+        .testimonial-slider {
+            overflow: hidden;
+            position: relative;
+            min-height: 350px;
+            width: 100%;
+            max-width: 100%;
+            perspective: 1000px;
+        }
+
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.6s ease-in-out;
+            width: 500%; /* 100% * 5 testimonials */
+            height: 100%;
+        }
+
+        .testimonial-slide {
+            width: 20%; /* 100% / 5 testimonials */
+            flex: 0 0 20%;
+            box-sizing: border-box;
+            padding: 0;
+        }
+        
+        .testimonial-indicator.active {
+            background-color: #1d4ed8 !important;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .modal img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #bbb;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Header -->
+    <header id="mainHeader" class="fixed top-0 left-0 right-0 bg-transparent z-[99999] transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <span id="logoText" class="text-2xl font-light text-white transition-colors duration-300">Mar & Sabor</span>
+                
+                <button id="menuButton" onclick="toggleMenu()" class="menu-btn inline-flex items-center justify-center w-12 h-12 bg-white/20 backdrop-blur-sm text-white rounded-lg hover:bg-white/30 active:scale-95 transition-all shadow-lg">
+                    <span id="menuIcon" class="text-xl transition-transform duration-300">☰</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Panel desplegable -->
+        <div id="menuPanel" class="hidden absolute top-full right-4 bg-white shadow-lg border border-gray-200 rounded-lg z-[99998] w-64">
+            <div id="menuBackdrop" class="fixed inset-0 bg-transparent -z-10" onclick="closeMenu()"></div>
+            <div class="py-2">
+                <a href="#nosotros" onclick="closeMenu()" class="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors text-sm">
+                    Nosotros
+                </a>
+                <a href="#historia" onclick="closeMenu()" class="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors text-sm">
+                    Historia
+                </a>
+                <a href="#carta" onclick="closeMenu()" class="block px-4 py-3 text-gray-700 hover:bg-yellow-50 hover:text-yellow-700 transition-colors text-sm">
+                    Carta
+                </a>
+                <a href="#galeria" onclick="closeMenu()" class="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors text-sm">
+                    Galería
+                </a>
+                <a href="#testimonios" onclick="closeMenu()" class="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors text-sm">
+                    Testimonios
+                </a>
+                <a href="#equipo" onclick="closeMenu()" class="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors text-sm">
+                    Equipo
+                </a>
+                <a href="#vision" onclick="closeMenu()" class="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors text-sm">
+                    Visión
+                </a>
+                <a href="#contacto" onclick="closeMenu()" class="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors text-sm border-0">
+                    Contacto
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Video de fondo -->
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="Media/video/vecteezy_near-the-beach-sea-waves-wash-over-the-rocks-with-big_34877173.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-black/40 z-10"></div>
+        
+        <div class="container mx-auto px-6 text-center z-10">
+            <h1 class="text-4xl sm:text-6xl md:text-8xl font-light text-white mb-4 tracking-wide animate-fade-in drop-shadow-2xl">
+                Mar & Sabor
+            </h1>
+            <p class="text-lg sm:text-xl md:text-2xl text-white mb-8 md:mb-12 font-light animate-fade-in-delay drop-shadow-lg max-w-3xl mx-auto">
+                La Frescura del Océano en Cada Bocado
+            </p>
+            <a href="#carta" class="inline-block bg-gradient-to-r from-yellow-400 to-yellow-500 text-blue-900 px-8 md:px-10 py-3 text-base md:text-lg font-bold hover:from-yellow-300 hover:to-yellow-400 transition-all animate-fade-in-delay-2 shadow-2xl rounded-full transform hover:scale-105 hover:shadow-3xl relative overflow-hidden group">
+                <span class="relative z-10">Ver Carta</span>
+                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-0 group-hover:opacity-20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-all duration-700"></div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Nosotros -->
+    <section id="nosotros" class="py-16 md:py-24 bg-gradient-to-br from-white to-blue-50 overflow-x-hidden" data-aos="fade-up" data-aos-duration="800" data-aos-once="true">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-light text-gray-800 mb-6 transition-all duration-700 hover:text-blue-600">
+                        Nosotros
+                    </h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-yellow-500 mx-auto mb-8 transform hover:scale-x-150 transition-transform duration-500"></div>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                        Pasión por el mar, tradición en cada plato
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Contenido Principal -->
+                    <div class="space-y-6" data-aos="fade-right" data-aos-delay="200">
+                        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-500">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-anchor text-white text-2xl"></i>
+                                </div>
+                                <h3 class="text-2xl font-semibold text-gray-800">Nuestra Esencia</h3>
+                            </div>
+                            <p class="text-lg text-gray-700 leading-relaxed">
+                                En <span class="font-bold text-blue-700">Mar & Sabor</span>, nos dedicamos a ofrecer la más auténtica experiencia de la cocina marina peruana. Cada plato es preparado con los mariscos más frescos del día, seleccionados cuidadosamente por nuestros expertos.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-lg border border-yellow-100 hover:shadow-xl transition-all duration-500">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-heart text-white text-2xl"></i>
+                                </div>
+                                <h3 class="text-2xl font-semibold text-gray-800">Nuestro Compromiso</h3>
+                            </div>
+                            <p class="text-lg text-gray-700 leading-relaxed">
+                                Nuestro compromiso es brindar comida excepcional en un ambiente cálido y acogedor, donde cada cliente se sienta como en casa y viva una experiencia gastronómica memorable.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Estadísticas -->
+                    <div class="space-y-8" data-aos="fade-left" data-aos-delay="400">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="text-center bg-white/90 p-6 rounded-2xl shadow-lg border border-blue-100">
+                                <div class="text-3xl font-bold text-blue-600 mb-2">39+</div>
+                                <div class="text-sm text-gray-600 font-medium">Años de Experiencia</div>
+                            </div>
+                            <div class="text-center bg-white/90 p-6 rounded-2xl shadow-lg border border-yellow-100">
+                                <div class="text-3xl font-bold text-yellow-600 mb-2">50k+</div>
+                                <div class="text-sm text-gray-600 font-medium">Clientes Satisfechos</div>
+                            </div>
+                            <div class="text-center bg-white/90 p-6 rounded-2xl shadow-lg border border-blue-100">
+                                <div class="text-3xl font-bold text-blue-600 mb-2">100%</div>
+                                <div class="text-sm text-gray-600 font-medium">Productos Frescos</div>
+                            </div>
+                            <div class="text-center bg-white/90 p-6 rounded-2xl shadow-lg border border-yellow-100">
+                                <div class="text-3xl font-bold text-yellow-600 mb-2">★★★★★</div>
+                                <div class="text-sm text-gray-600 font-medium">Calificación</div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white/95 backdrop-blur-sm p-8 rounded-3xl border border-gray-200 shadow-lg hover:shadow-xl transition-all duration-500">
+                            <h4 class="text-2xl font-semibold text-gray-800 mb-6 text-center">¿Por qué elegirnos?</h4>
+                            <ul class="space-y-4 max-w-sm mx-auto">
+                                <li class="flex items-center text-gray-700">
+                                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                        <i class="fas fa-check text-blue-600 text-sm"></i>
+                                    </div>
+                                    <span class="font-medium">Mariscos frescos diarios</span>
+                                </li>
+                                <li class="flex items-center text-gray-700">
+                                    <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center mr-4">
+                                        <i class="fas fa-check text-yellow-600 text-sm"></i>
+                                    </div>
+                                    <span class="font-medium">Recetas tradicionales</span>
+                                </li>
+                                <li class="flex items-center text-gray-700">
+                                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                        <i class="fas fa-check text-blue-600 text-sm"></i>
+                                    </div>
+                                    <span class="font-medium">Ambiente familiar</span>
+                                </li>
+                                <li class="flex items-center text-gray-700">
+                                    <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center mr-4">
+                                        <i class="fas fa-check text-yellow-600 text-sm"></i>
+                                    </div>
+                                    <span class="font-medium">Servicio excepcional</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Historia -->
+    <section id="historia" class="py-16 md:py-24 relative overflow-hidden overflow-x-hidden" data-aos="fade-right" data-aos-duration="800" data-aos-once="true">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-50/30 to-yellow-50/30"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-light text-gray-800 mb-6 transition-all duration-700 hover:text-blue-600">
+                    Nuestra Historia
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-yellow-500 mx-auto mb-8 transform hover:scale-x-150 transition-transform duration-500"></div>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    Una tradición familiar que nació del amor por el mar y sus tesoros culinarios
+                </p>
+            </div>
+            
+            <!-- Timeline Desktop -->
+            <div class="hidden md:block max-w-6xl mx-auto">
+                <div class="relative">
+                    <!-- Línea central de la timeline -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-blue-500 via-blue-400 to-yellow-500 timeline-line"></div>
+                    
+                    <!-- Timeline Items -->
+                    <div class="space-y-16">
+                        <!-- Item 1 -->
+                        <div class="relative flex items-center timeline-item" data-aos="fade-right" data-aos-delay="100">
+                            <div class="w-1/2 pr-8 text-right">
+                                <div class="bg-white/95 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-500 transform hover:-translate-y-1">
+                                    <div class="text-2xl font-bold text-blue-600 mb-2">1985</div>
+                                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Los Inicios</h3>
+                                    <p class="text-gray-600">Don Roberto Mendoza, pescador del Callao, abre una pequeña cocina para compartir los auténticos sabores del mar peruano.</p>
+                                </div>
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-500 rounded-full border-4 border-white shadow-lg timeline-dot"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="relative flex items-center timeline-item" data-aos="fade-left" data-aos-delay="200">
+                            <div class="w-1/2 pr-8"></div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-400 rounded-full border-4 border-white shadow-lg timeline-dot"></div>
+                            <div class="w-1/2 pl-8">
+                                <div class="bg-white/95 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-500 transform hover:-translate-y-1">
+                                    <div class="text-2xl font-bold text-blue-600 mb-2">1995</div>
+                                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Crecimiento</h3>
+                                    <p class="text-gray-600">Después de 10 años, expandimos nuestro local y agregamos nuevas especialidades marineras que conquistaron paladares.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="relative flex items-center timeline-item" data-aos="fade-right" data-aos-delay="300">
+                            <div class="w-1/2 pr-8 text-right">
+                                <div class="bg-white/95 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-yellow-100 hover:shadow-xl transition-all duration-500 transform hover:-translate-y-1">
+                                    <div class="text-2xl font-bold text-yellow-600 mb-2">2005</div>
+                                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Reconocimiento</h3>
+                                    <p class="text-gray-600">Recibimos el primer premio como "Mejor Cevichería" de la región, consolidando nuestra reputación gastronómica.</p>
+                                </div>
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-500 rounded-full border-4 border-white shadow-lg timeline-dot"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <div class="relative flex items-center timeline-item" data-aos="fade-left" data-aos-delay="400">
+                            <div class="w-1/2 pr-8"></div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-300 rounded-full border-4 border-white shadow-lg timeline-dot"></div>
+                            <div class="w-1/2 pl-8">
+                                <div class="bg-white/95 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-500 transform hover:-translate-y-1">
+                                    <div class="text-2xl font-bold text-blue-600 mb-2">2015</div>
+                                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Nueva Generación</h3>
+                                    <p class="text-gray-600">La segunda generación toma las riendas, incorporando técnicas modernas sin perder la esencia tradicional familiar.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 5 -->
+                        <div class="relative flex items-center timeline-item" data-aos="fade-right" data-aos-delay="500">
+                            <div class="w-1/2 pr-8 text-right">
+                                <div class="bg-white/95 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-yellow-100 hover:shadow-xl transition-all duration-500 transform hover:-translate-y-1">
+                                    <div class="text-2xl font-bold text-yellow-600 mb-2">2024</div>
+                                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Mar & Sabor Hoy</h3>
+                                    <p class="text-gray-600">39 años después, somos referente gastronómico con la tercera generación liderando hacia el futuro del sabor marino.</p>
+                                </div>
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-400 rounded-full border-4 border-white shadow-lg timeline-dot pulse-animation"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Mobile -->
+            <div class="md:hidden max-w-2xl mx-auto">
+                <div class="relative pl-8">
+                    <!-- Línea vertical para móvil -->
+                    <div class="absolute left-4 top-0 h-full w-1 bg-gradient-to-b from-blue-500 to-yellow-500"></div>
+                    
+                    <div class="space-y-8">
+                        <!-- Mobile Item 1 -->
+                        <div class="relative" data-aos="fade-up" data-aos-delay="100">
+                            <div class="absolute -left-6 w-4 h-4 bg-blue-500 rounded-full border-2 border-white"></div>
+                            <div class="bg-white/95 p-4 rounded-xl shadow-lg">
+                                <div class="text-xl font-bold text-blue-600 mb-1">1985</div>
+                                <h3 class="font-semibold text-gray-800 mb-2">Los Inicios</h3>
+                                <p class="text-sm text-gray-600">Don Roberto Mendoza abre una pequeña cocina para compartir los sabores del mar.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mobile Item 2 -->
+                        <div class="relative" data-aos="fade-up" data-aos-delay="200">
+                            <div class="absolute -left-6 w-4 h-4 bg-blue-400 rounded-full border-2 border-white"></div>
+                            <div class="bg-white/95 p-4 rounded-xl shadow-lg">
+                                <div class="text-xl font-bold text-blue-600 mb-1">1995</div>
+                                <h3 class="font-semibold text-gray-800 mb-2">Crecimiento</h3>
+                                <p class="text-sm text-gray-600">Expansión del local y nuevas especialidades marineras.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mobile Item 3 -->
+                        <div class="relative" data-aos="fade-up" data-aos-delay="300">
+                            <div class="absolute -left-6 w-4 h-4 bg-yellow-500 rounded-full border-2 border-white"></div>
+                            <div class="bg-white/95 p-4 rounded-xl shadow-lg">
+                                <div class="text-xl font-bold text-yellow-600 mb-1">2005</div>
+                                <h3 class="font-semibold text-gray-800 mb-2">Reconocimiento</h3>
+                                <p class="text-sm text-gray-600">Premio como "Mejor Cevichería" de la región.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mobile Item 4 -->
+                        <div class="relative" data-aos="fade-up" data-aos-delay="400">
+                            <div class="absolute -left-6 w-4 h-4 bg-blue-300 rounded-full border-2 border-white"></div>
+                            <div class="bg-white/95 p-4 rounded-xl shadow-lg">
+                                <div class="text-xl font-bold text-blue-600 mb-1">2015</div>
+                                <h3 class="font-semibold text-gray-800 mb-2">Nueva Generación</h3>
+                                <p class="text-sm text-gray-600">Segunda generación con técnicas modernas y tradición.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mobile Item 5 -->
+                        <div class="relative" data-aos="fade-up" data-aos-delay="500">
+                            <div class="absolute -left-6 w-4 h-4 bg-yellow-400 rounded-full border-2 border-white pulse-animation"></div>
+                            <div class="bg-white/95 p-4 rounded-xl shadow-lg">
+                                <div class="text-xl font-bold text-yellow-600 mb-1">2024</div>
+                                <h3 class="font-semibold text-gray-800 mb-2">Mar & Sabor Hoy</h3>
+                                <p class="text-sm text-gray-600">39 años de tradición con la tercera generación.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Carta -->
+    <section id="carta" class="py-16 md:py-24 bg-gradient-to-b from-blue-50 to-yellow-50 overflow-x-hidden" data-aos="zoom-in" data-aos-duration="800" data-aos-once="true">
+        <div class="container mx-auto px-4 md:px-6">
+            <h2 class="text-3xl md:text-4xl font-light text-blue-700 text-center mb-12 md:mb-16">Nuestra Carta</h2>
+            
+            <div class="book-container">
+                <div class="book">
+                    <div class="book-pages">
+                        <!-- Página 1: Ceviches -->
+                        <div class="book-page active" data-page="0">
+                            <div class="menu-section">
+                                <h3 class="text-4xl font-serif text-blue-800 mb-6 text-center font-bold" style="font-family: 'Times New Roman', serif;">~ Ceviches ~</h3>
+                                <div class="space-y-4">
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Ceviche de Lenguado</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 45</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Lenguado fresco, leche de tigre cremosa, cancha serrana y camote</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Ceviche de Conchas Negras</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 55</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Conchas negras del norte, leche de tigre intensa, rocoto y cebolla</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Ceviche de Pulpo</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 48</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Pulpo tierno, ají amarillo, limón y aceite de oliva extra virgen</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Tiradito Nikkei</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 42</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Pescado en láminas, salsa nikkei, ajonjolí y palta</p>
+                                    </div>
+                                    <div class="menu-item border-0">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Ceviche Mixto Especial</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 58</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Pescado, pulpo, camarones y conchas negras en leche de tigre</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Página 2: Más Ceviches -->
+                        <div class="book-page" data-page="1">
+                            <div class="menu-section">
+                                <h3 class="text-4xl font-serif text-blue-800 mb-6 text-center font-bold" style="font-family: 'Times New Roman', serif;">~ Más Ceviches ~</h3>
+                                <div class="space-y-4">
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Ceviche de Corvina</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 38</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Corvina fresca, clásica leche de tigre, cebolla y culantro</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Ceviche de Mero</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 52</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Mero del norte, leche de tigre especial con rocoto</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Tiradito de Atún</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 48</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Atún fresco en láminas con salsa oriental y sésamo</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Ceviche Amazónico</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 46</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Doncella amazónica con leche de tigre y plátano macho</p>
+                                    </div>
+                                    <div class="menu-item border-0">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Leche de Tigre Premium</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 25</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Concentrado de mariscos con camarones y pulpo</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Página 3: Principales -->
+                        <div class="book-page" data-page="2">
+                            <div class="menu-section">
+                                <h3 class="text-4xl font-serif text-blue-800 mb-6 text-center font-bold" style="font-family: 'Times New Roman', serif;">~ Platos Principales ~</h3>
+                                <div class="space-y-4">
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Chupe de Camarones</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 52</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Sopa cremosa con camarones, huevo, queso fresco y arroz</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Pescado a lo Macho</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 48</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Filete de pescado en salsa de mariscos picante con arroz</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Parrilla del Capitán</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 75</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Langostinos jumbo, pulpo, calamares y pescado del día</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Arroz con Mariscos del Chef</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 58</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Arroz marinero con mariscos selectos y sofrito especial</p>
+                                    </div>
+                                    <div class="menu-item border-0">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Picante de Mariscos</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 62</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Mariscos en salsa picante con yuca y frejoles</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Página 4: Más Principales -->
+                        <div class="book-page" data-page="3">
+                            <div class="menu-section">
+                                <h3 class="text-4xl font-serif text-blue-800 mb-6 text-center font-bold" style="font-family: 'Times New Roman', serif;">~ Más Principales ~</h3>
+                                <div class="space-y-4">
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Lenguado a la Plancha</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 65</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Filete de lenguado con puré de camote y ensalada</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Sudado de Mero</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 65</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Mero fresco al vapor con yuca, camote y salsa criolla</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Tacu Tacu Marino</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 58</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Tacu tacu con mariscos salteados y huevo frito</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Jalea Mixta</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 72</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Chicharrón de pescado y mariscos con salsa criolla</p>
+                                    </div>
+                                    <div class="menu-item border-0">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Parihuela del Capitán</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 68</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Sopa concentrada de mariscos con pescado del día</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Página 5: Entradas -->
+                        <div class="book-page" data-page="4">
+                            <div class="menu-section">
+                                <h3 class="text-4xl font-serif text-blue-800 mb-6 text-center font-bold" style="font-family: 'Times New Roman', serif;">~ Entradas & Aperitivos ~</h3>
+                                <div class="space-y-4">
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Causa Limeña</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 28</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Papa amarilla, pollo deshilachado, palta y mayonesa</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Anticuchos de Pulpo</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 35</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Pulpo tierno marinado en ají panca y especias</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Leche de Tigre</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 18</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Jugo concentrado del ceviche con culantro y ají</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Choritos a la Chalaca</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 25</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Choritos frescos con salsa criolla y limón</p>
+                                    </div>
+                                    <div class="menu-item border-0">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Pulpo al Olivo</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 48</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Pulpo tierno con crema de aceitunas negras y papa</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Página 6: Mariscos Especiales -->
+                        <div class="book-page" data-page="5">
+                            <div class="menu-section">
+                                <h3 class="text-4xl font-serif text-blue-800 mb-6 text-center font-bold" style="font-family: 'Times New Roman', serif;">~ Mariscos Especiales ~</h3>
+                                <div class="space-y-4">
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Sudado de Cabrilla</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 55</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Cabrilla fresca al vapor con yuca y choclo</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Conchitas a la Parmesana</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 35</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Conchitas gratinadas con queso parmesano</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Langostinos al Ajillo</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 85</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Langostinos jumbo salteados en ajo y aceite de oliva</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Chicharrón de Calamar</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 42</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Calamares crujientes con salsa tartára</p>
+                                    </div>
+                                    <div class="menu-item border-0">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Mariscos Gratinados</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 68</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Selección de mariscos con queso derretido</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Página 7: Bebidas & Postres -->
+                        <div class="book-page" data-page="6">
+                            <div class="menu-section">
+                                <h3 class="text-4xl font-serif text-blue-800 mb-6 text-center font-bold" style="font-family: 'Times New Roman', serif;">~ Bebidas & Postres ~</h3>
+                                <div class="space-y-4">
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Pisco Sour Maracuyá</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 25</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Pisco premium con maracuyá fresco y toque de canela</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Chilcano de Pisco</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 20</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Pisco, ginger ale, limón y angostura</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Algarrobina</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 18</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Cocktail cremoso con jarabe de algarrobina y pisco</p>
+                                    </div>
+                                    <div class="menu-item">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Chicha Morada</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 12</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Bebida tradicional de maíz morado con frutas</p>
+                                    </div>
+                                    <div class="menu-item border-0">
+                                        <div class="flex items-center">
+                                            <h4 class="text-xl font-medium text-gray-800" style="font-family: 'Times New Roman', serif;">Mazamorra Morada</h4>
+                                            <div class="price-line"></div>
+                                            <span class="text-xl text-blue-700 font-bold">S/ 18</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm italic mt-2 ml-4">Postre tradicional con frutos secos y canela</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <!-- Controles de navegación -->
+                    <button class="book-nav prev" id="prevBtn" onclick="prevPage()" title="Página anterior">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="book-nav next" id="nextBtn" onclick="nextPage()" title="Página siguiente">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    
+                    <!-- Indicadores de página -->
+                    <div class="page-indicator">
+                        <div class="page-dot active" onclick="goToPage(0)" title="Ceviches"></div>
+                        <div class="page-dot" onclick="goToPage(1)" title="Más Ceviches"></div>
+                        <div class="page-dot" onclick="goToPage(2)" title="Principales"></div>
+                        <div class="page-dot" onclick="goToPage(3)" title="Más Principales"></div>
+                        <div class="page-dot" onclick="goToPage(4)" title="Entradas"></div>
+                        <div class="page-dot" onclick="goToPage(5)" title="Mariscos"></div>
+                        <div class="page-dot" onclick="goToPage(6)" title="Bebidas"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería de Imágenes -->
+    <section id="galeria" class="py-16 md:py-24 bg-gray-50 overflow-x-hidden" data-aos="fade-left" data-aos-duration="800" data-aos-once="true">
+        <div class="container mx-auto px-4 md:px-6">
+            <h2 class="text-3xl md:text-4xl font-light text-blue-700 text-center mb-12 md:mb-16">Galería</h2>
+            
+            <!-- Galería Desktop - Grid Responsivo -->
+            <div class="gallery-desktop">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal('Media/images/IMG-20230226-WA0007.jpg')">
+                        <img src="Media/images/IMG-20230226-WA0007.jpg" alt="Platos Marinos Especiales" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"></div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('Media/images/20240123_150052.jpg')">
+                        <img src="Media/images/20250228_152745.jpg" alt="Ceviche Fresco" class="w-full h-full object-cover">
+                        <div class="gallery-overlay"></div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('Media/images/20250212_171930.jpg')">
+                        <img src="Media/images/20250212_171930.jpg" alt="Mariscos Selectos" class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('Media/images/20250204_192111.jpg')" data-aos="fade-up" data-aos-delay="400">
+                        <img src="Media/images/20250204_192111.jpg" alt="Platos del Chef" class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('Media/images/Screenshot_20240704_130350_Gallery.jpg')" data-aos="fade-up" data-aos-delay="500">
+                        <img src="Media/images/Screenshot_20240704_130350_Gallery.jpg" alt="Especialidades Marinas" class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('Media/images/20250214_141912.jpg')" data-aos="fade-up" data-aos-delay="600">
+                        <img src="Media/images/20250214_141912.jpg" alt="Pulpo Gourmet" class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('Media/images/20250214_145751.jpg')">
+                        <img src="Media/images/Screenshot_20240914_124013_WhatsApp.jpg" alt="Arroz con Mariscos" class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('Media/images/20250214_160243.jpg')">
+                        <img src="Media/images/20250214_160243.jpg" alt="Sopa de Mariscos" class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('Media/images/20250214_145751.jpg')">
+                        <img src="Media/images/20250214_145751.jpg" alt="Chupe de Camarones" class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('Media/images/Screenshot_20240914_124013_WhatsApp.jpg')">
+                        <img src="Media/images/20240123_150052.jpg" alt="Tiradito Especial" class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('Media/images/20190504_172613.jpg')">
+                        <img src="Media/images/20190504_172613.jpg" alt="Parrillada Marina" class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus text-white text-2xl"></i>
+                        </div>
+                    </div>
+                
+                </div>
+            </div>
+            
+            <!-- Galería Mobile - Carrusel individual -->
+            <div class="gallery-mobile">
+                <div class="mobile-gallery-carousel">
+                    <div class="mobile-gallery-track" id="mobileGalleryTrack">
+                        <div class="mobile-gallery-slide active">
+                            <div class="gallery-item" onclick="openModal('./Media/images/20190504_172613.jpg')">
+                                <img src="./Media/images/20190504_172613.jpg" alt="Ceviche Clásico" onerror="this.src='https://via.placeholder.com/400x300/1e40af/ffffff?text=Ceviche+Clasico'">
+                                <div class="gallery-overlay">
+                                    <i class="fas fa-search-plus text-white text-4xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-gallery-slide">
+                            <div class="gallery-item" onclick="openModal('./Media/images/20240123_150052.jpg')">
+                                <img src="./Media/images/20240123_150052.jpg" alt="Pescado a la Parrilla" onerror="this.src='https://via.placeholder.com/400x300/059669/ffffff?text=Pescado+Parrilla'">
+                                <div class="gallery-overlay">
+                                    <i class="fas fa-search-plus text-white text-4xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-gallery-slide">
+                            <div class="gallery-item" onclick="openModal('./Media/images/20240126_132939.jpg')">
+                                <img src="./Media/images/20240126_132939.jpg" alt="Mariscos Frescos" onerror="this.src='https://via.placeholder.com/400x300/dc2626/ffffff?text=Mariscos+Frescos'">
+                                <div class="gallery-overlay">
+                                    <i class="fas fa-search-plus text-white text-4xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-gallery-slide">
+                            <div class="gallery-item" onclick="openModal('./Media/images/20250204_192111.jpg')">
+                                <img src="./Media/images/20250204_192111.jpg" alt="Parrilla Marina" onerror="this.src='https://via.placeholder.com/400x300/7c3aed/ffffff?text=Parrilla+Marina'">
+                                <div class="gallery-overlay">
+                                    <i class="fas fa-search-plus text-white text-4xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-gallery-slide">
+                            <div class="gallery-item" onclick="openModal('./Media/images/20250212_171930.jpg')">
+                                <img src="./Media/images/20250212_171930.jpg" alt="Langostinos al Ajo" onerror="this.src='https://via.placeholder.com/400x300/ea580c/ffffff?text=Langostinos+Ajo'">
+                                <div class="gallery-overlay">
+                                    <i class="fas fa-search-plus text-white text-4xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-gallery-slide">
+                            <div class="gallery-item" onclick="openModal('./Media/images/20250214_141912.jpg')">
+                                <img src="./Media/images/20250214_141912.jpg" alt="Pulpo a la Gallega" onerror="this.src='https://via.placeholder.com/400x300/0891b2/ffffff?text=Pulpo+Gallega'">
+                                <div class="gallery-overlay">
+                                    <i class="fas fa-search-plus text-white text-4xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-gallery-slide">
+                            <div class="gallery-item" onclick="openModal('./Media/images/20250214_145751.jpg')">
+                                <img src="./Media/images/20250214_145751.jpg" alt="Arroz con Mariscos" onerror="this.src='https://via.placeholder.com/400x300/16a34a/ffffff?text=Arroz+Mariscos'">
+                                <div class="gallery-overlay">
+                                    <i class="fas fa-search-plus text-white text-4xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-gallery-slide">
+                            <div class="gallery-item" onclick="openModal('./Media/images/20250214_160243.jpg')">
+                                <img src="./Media/images/20250214_160243.jpg" alt="Sopa de Mariscos" onerror="this.src='https://via.placeholder.com/400x300/ca8a04/ffffff?text=Sopa+Mariscos'">
+                                <div class="gallery-overlay">
+                                    <i class="fas fa-search-plus text-white text-4xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-gallery-slide">
+                            <div class="gallery-item" onclick="openModal('./Media/images/20250228_152745.jpg')">
+                                <img src="./Media/images/20250228_152745.jpg" alt="Camarones al Ajillo" onerror="this.src='https://via.placeholder.com/400x300/be123c/ffffff?text=Camarones+Ajillo'">
+                                <div class="gallery-overlay">
+                                    <i class="fas fa-search-plus text-white text-4xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-gallery-slide">
+                            <div class="gallery-item" onclick="openModal('./Media/images/IMG-20230226-WA0007.jpg')">
+                                <img src="./Media/images/IMG-20230226-WA0007.jpg" alt="Tiradito de Pescado" onerror="this.src='https://via.placeholder.com/400x300/0f766e/ffffff?text=Tiradito+Pescado'">
+                                <div class="gallery-overlay">
+                                    <i class="fas fa-search-plus text-white text-4xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-gallery-slide">
+                            <div class="gallery-item" onclick="openModal('./Media/images/Screenshot_20240704_130350_Gallery.jpg')">
+                                <img src="./Media/images/Screenshot_20240704_130350_Gallery.jpg" alt="Chupe de Camarones" onerror="this.src='https://via.placeholder.com/400x300/b91c1c/ffffff?text=Chupe+Camarones'">
+                                <div class="gallery-overlay">
+                                    <i class="fas fa-search-plus text-white text-4xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-gallery-slide">
+                            <div class="gallery-item" onclick="openModal('./Media/images/Screenshot_20240914_124013_WhatsApp.jpg')">
+                                <img src="./Media/images/Screenshot_20240914_124013_WhatsApp.jpg" alt="Pisco Sour" onerror="this.src='https://via.placeholder.com/400x300/6366f1/ffffff?text=Pisco+Sour'">
+                                <div class="gallery-overlay">
+                                    <i class="fas fa-search-plus text-white text-4xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-gallery-slide">
+                            <div class="gallery-item" onclick="openModal('./Media/images/20190504_183410.jpg')">
+                                <img src="./Media/images/20190504_183410.jpg" alt="Plato Especial" onerror="this.src='https://via.placeholder.com/400x300/a21caf/ffffff?text=Plato+Especial'">
+                                <div class="gallery-overlay">
+                                    <i class="fas fa-search-plus text-white text-4xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-gallery-slide">
+                            <div class="gallery-item" onclick="openModal('./Media/images/20190504_183349.jpg')">
+                                <img src="./Media/images/20190504_183349.jpg" alt="Delicia Marina" onerror="this.src='https://via.placeholder.com/400x300/0369a1/ffffff?text=Delicia+Marina'">
+                                <div class="gallery-overlay">
+                                    <i class="fas fa-search-plus text-white text-4xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-gallery-slide">
+                            <div class="gallery-item" onclick="openModal('./Media/images/20190504_183334.jpg')">
+                                <img src="./Media/images/20190504_183334.jpg" alt="Especialidad Marina" onerror="this.src='https://via.placeholder.com/400x300/c2410c/ffffff?text=Especialidad+Marina'">
+                                <div class="gallery-overlay">
+                                    <i class="fas fa-search-plus text-white text-4xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Controles móvil -->
+                    <button class="mobile-gallery-nav mobile-gallery-prev" onclick="prevMobileGallerySlide()" type="button">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="mobile-gallery-nav mobile-gallery-next" onclick="nextMobileGallerySlide()" type="button">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    
+                    <!-- Indicadores móvil -->
+                    <div class="mobile-gallery-indicators" id="mobileGalleryIndicators"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para imágenes -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+        </div>
+    </div>
+
+    <!-- Testimonios con Carrusel -->
+    <section id="testimonios" class="py-16 md:py-24 bg-white overflow-x-hidden" data-aos="fade-up" data-aos-duration="800" data-aos-once="true">
+        <div class="container mx-auto px-4 md:px-6">
+            <h2 class="text-3xl md:text-4xl font-light text-blue-700 text-center mb-12 md:mb-16">Lo que Dicen Nuestros Invitados</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="testimonial-slider relative mx-auto">
+                    <div class="testimonial-track" id="testimonialTrack">
+                        <!-- Testimonio 1 -->
+                        <div class="testimonial-slide px-2 md:px-4">
+                            <div class="bg-gradient-to-br from-blue-50 to-white p-6 md:p-8 rounded-xl text-center shadow-lg mx-2 transform hover:scale-105 transition-all duration-300">
+                                <div class="flex justify-center mb-4">
+                                    <div class="w-20 h-20 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center shadow-md">
+                                        <span class="text-3xl">👨‍🍳</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-center mb-4">
+                                    <div class="flex text-yellow-400 space-x-1">
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-6 italic font-light leading-relaxed text-lg">
+                                    "Como chef con 20 años de experiencia, puedo afirmar que la técnica culinaria aquí es excepcional. El tiradito nikkei me transportó directamente a Lima. ¡Impresionante!"
+                                </p>
+                                <h4 class="font-bold text-blue-700 text-lg">Chef Fernando Yamamoto</h4>
+                                <p class="text-sm text-gray-500">Chef ejecutivo - Lima</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonio 2 -->
+                        <div class="testimonial-slide px-2 md:px-4">
+                            <div class="bg-gradient-to-br from-yellow-50 to-white p-6 md:p-8 rounded-xl text-center shadow-lg mx-2 transform hover:scale-105 transition-all duration-300">
+                                <div class="flex justify-center mb-4">
+                                    <div class="w-20 h-20 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-full flex items-center justify-center shadow-md">
+                                        <span class="text-3xl">👩‍🎓</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-center mb-4">
+                                    <div class="flex text-yellow-400 space-x-1">
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-6 italic font-light leading-relaxed text-lg">
+                                    "Vine desde España para probar la auténtica cocina peruana y Mar & Sabor superó todas mis expectativas. El ceviche mixto es arte culinario puro. ¡Volveré desde Barcelona!"
+                                </p>
+                                <h4 class="font-bold text-blue-700 text-lg">Isabella Martínez</h4>
+                                <p class="text-sm text-gray-500">Gastronómica - Barcelona</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonio 3 -->
+                        <div class="testimonial-slide px-2 md:px-4">
+                            <div class="bg-gradient-to-br from-green-50 to-white p-6 md:p-8 rounded-xl text-center shadow-lg mx-2 transform hover:scale-105 transition-all duration-300">
+                                <div class="flex justify-center mb-4">
+                                    <div class="w-20 h-20 bg-gradient-to-br from-green-100 to-green-200 rounded-full flex items-center justify-center shadow-md">
+                                        <span class="text-3xl">👨‍👩‍👧‍👦</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-center mb-4">
+                                    <div class="flex text-yellow-400 space-x-1">
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-6 italic font-light leading-relaxed text-lg">
+                                    "Celebramos nuestro aniversario aquí y fue mágico. Los niños amaron el pescado a la plancha y nosotros disfrutamos la parrilla del capitán. Servicio de 10, ambiente familiar perfecto."
+                                </p>
+                                <h4 class="font-bold text-blue-700 text-lg">Familia Rodríguez</h4>
+                                <p class="text-sm text-gray-500">Clientes de Miraflores</p>
+                            </div>
+                        </div>
+
+                        <!-- Testimonio 4 -->
+                        <div class="testimonial-slide px-2 md:px-4">
+                            <div class="bg-gradient-to-br from-purple-50 to-white p-6 md:p-8 rounded-xl text-center shadow-lg mx-2 transform hover:scale-105 transition-all duration-300">
+                                <div class="flex justify-center mb-4">
+                                    <div class="w-20 h-20 bg-gradient-to-br from-purple-100 to-purple-200 rounded-full flex items-center justify-center shadow-md">
+                                        <span class="text-3xl">👩‍💼</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-center mb-4">
+                                    <div class="flex text-yellow-400 space-x-1">
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-6 italic font-light leading-relaxed text-lg">
+                                    "Trabajo en el sector turismo y siempre traigo aquí a mis clientes internacionales. La leche de tigre premium los deja sin palabras. Es mi carta secreta para impresionar."
+                                </p>
+                                <h4 class="font-bold text-blue-700 text-lg">Carmen Vásquez</h4>
+                                <p class="text-sm text-gray-500">Directora de Turismo</p>
+                            </div>
+                        </div>
+
+                        <!-- Testimonio 5 -->
+                        <div class="testimonial-slide px-2 md:px-4">
+                            <div class="bg-gradient-to-br from-red-50 to-white p-6 md:p-8 rounded-xl text-center shadow-lg mx-2 transform hover:scale-105 transition-all duration-300">
+                                <div class="flex justify-center mb-4">
+                                    <div class="w-20 h-20 bg-gradient-to-br from-red-100 to-red-200 rounded-full flex items-center justify-center shadow-md">
+                                        <span class="text-3xl">👨‍🎤</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-center mb-4">
+                                    <div class="flex text-yellow-400 space-x-1">
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                        <i class="fas fa-star text-lg"></i>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-6 italic font-light leading-relaxed text-lg">
+                                    "¡Increíble! Vine después de mi concierto y el chupe de camarones me devolvió el alma. Los muchachos de la banda no paraban de hablar del sudado de mero. ¡Pura magia culinaria!"
+                                </p>
+                                <h4 class="font-bold text-blue-700 text-lg">Ricardo 'El Peruano' Montoya</h4>
+                                <p class="text-sm text-gray-500">Músico - Salsa Mayor</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                    
+                    <!-- Indicadores -->
+                    <div class="flex justify-center mt-8 space-x-2">
+                        <button class="w-3 h-3 bg-blue-700 rounded-full testimonial-indicator active" onclick="goToTestimonial(0)"></button>
+                        <button class="w-3 h-3 bg-gray-300 rounded-full testimonial-indicator" onclick="goToTestimonial(1)"></button>
+                        <button class="w-3 h-3 bg-gray-300 rounded-full testimonial-indicator" onclick="goToTestimonial(2)"></button>
+                        <button class="w-3 h-3 bg-gray-300 rounded-full testimonial-indicator" onclick="goToTestimonial(3)"></button>
+                        <button class="w-3 h-3 bg-gray-300 rounded-full testimonial-indicator" onclick="goToTestimonial(4)"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipo -->
+    <section id="equipo" class="py-16 md:py-24 bg-gray-50 overflow-x-hidden" data-aos="fade-up" data-aos-duration="800" data-aos-once="true">
+        <div class="container mx-auto px-4 md:px-6">
+            <h2 class="text-3xl md:text-4xl font-light text-blue-700 text-center mb-12 md:mb-16">Nuestro Equipo</h2>
+            
+            <div class="max-w-6xl mx-auto">
+                <!-- Carrusel de equipo en móviles -->
+                <div class="team-carousel-container">
+                    <div class="team-carousel flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 transition-transform duration-500 ease-in-out" id="teamCarousel">
+                    <div class="group text-center bg-white hover:bg-gradient-to-br hover:from-blue-600 hover:to-blue-700 p-6 rounded-xl shadow-lg hover:shadow-3xl transition-all duration-500 cursor-pointer transform hover:-translate-y-2 hover:scale-105 relative overflow-hidden" data-aos="flip-left" data-aos-delay="100">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-0 group-hover:opacity-10 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-all duration-700"></div>
+                        <div class="w-20 h-20 bg-gradient-to-br from-blue-100 to-blue-200 group-hover:from-white group-hover:to-gray-100 rounded-full mx-auto mb-4 flex items-center justify-center transform group-hover:scale-115 group-hover:rotate-6 transition-all duration-500 shadow-md group-hover:shadow-xl relative z-10">
+                            <span class="text-4xl transform group-hover:scale-110 transition-transform duration-300">👨‍🍳</span>
+                        </div>
+                        <h3 class="text-lg font-light text-gray-800 group-hover:text-white mb-1 transition-all duration-300 relative z-10">Chef Carlos Mendoza</h3>
+                        <p class="text-yellow-500 group-hover:text-yellow-200 text-sm mb-2 transition-all duration-300 font-medium relative z-10">Chef Ejecutivo</p>
+                        <p class="text-gray-500 group-hover:text-white/90 text-xs font-light transition-all duration-300 relative z-10">30 años de experiencia</p>
+                    </div>
+                    
+                    <div class="group text-center bg-white hover:bg-blue-600 p-6 rounded-lg shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        <div class="w-20 h-20 bg-blue-100 group-hover:bg-white rounded-full mx-auto mb-4 flex items-center justify-center transform group-hover:scale-110 transition-all duration-300">
+                            <span class="text-4xl">👩‍🍳</span>
+                        </div>
+                        <h3 class="text-lg font-light text-gray-800 group-hover:text-white mb-1 transition-colors duration-300">María Torres</h3>
+                        <p class="text-yellow-500 group-hover:text-yellow-300 text-sm mb-2 transition-colors duration-300">Sous Chef</p>
+                        <p class="text-gray-500 group-hover:text-white/80 text-xs font-light transition-colors duration-300">Especialista en mariscos</p>
+                    </div>
+                    
+                    <div class="group text-center bg-white hover:bg-blue-600 p-6 rounded-lg shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        <div class="w-20 h-20 bg-blue-100 group-hover:bg-white rounded-full mx-auto mb-4 flex items-center justify-center transform group-hover:scale-110 transition-all duration-300">
+                            <span class="text-4xl">👨‍🍳</span>
+                        </div>
+                        <h3 class="text-lg font-light text-gray-800 group-hover:text-white mb-1 transition-colors duration-300">Juan Pérez</h3>
+                        <p class="text-yellow-500 group-hover:text-yellow-300 text-sm mb-2 transition-colors duration-300">Chef de Línea</p>
+                        <p class="text-gray-500 group-hover:text-white/80 text-xs font-light transition-colors duration-300">Experto en ceviches</p>
+                    </div>
+                    
+                    <div class="group text-center bg-white hover:bg-blue-600 p-6 rounded-lg shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        <div class="w-20 h-20 bg-blue-100 group-hover:bg-white rounded-full mx-auto mb-4 flex items-center justify-center transform group-hover:scale-110 transition-all duration-300">
+                            <span class="text-4xl">👩‍🍳</span>
+                        </div>
+                        <h3 class="text-lg font-light text-gray-800 group-hover:text-white mb-1 transition-colors duration-300">Ana López</h3>
+                        <p class="text-yellow-500 group-hover:text-yellow-300 text-sm mb-2 transition-colors duration-300">Repostera</p>
+                        <p class="text-gray-500 group-hover:text-white/80 text-xs font-light transition-colors duration-300">Postres tradicionales</p>
+                    </div>
+                    
+                    <div class="group text-center bg-white hover:bg-blue-600 p-6 rounded-lg shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        <div class="w-20 h-20 bg-blue-100 group-hover:bg-white rounded-full mx-auto mb-4 flex items-center justify-center transform group-hover:scale-110 transition-all duration-300">
+                            <span class="text-4xl">🍷</span>
+                        </div>
+                        <h3 class="text-lg font-light text-gray-800 group-hover:text-white mb-1 transition-colors duration-300">Roberto Díaz</h3>
+                        <p class="text-yellow-500 group-hover:text-yellow-300 text-sm mb-2 transition-colors duration-300">Sommelier</p>
+                        <p class="text-gray-500 group-hover:text-white/80 text-xs font-light transition-colors duration-300">Maridaje perfecto</p>
+                    </div>
+                    
+                    <div class="group text-center bg-white hover:bg-blue-600 p-6 rounded-lg shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        <div class="w-20 h-20 bg-blue-100 group-hover:bg-white rounded-full mx-auto mb-4 flex items-center justify-center transform group-hover:scale-110 transition-all duration-300">
+                            <span class="text-4xl">💼</span>
+                        </div>
+                        <h3 class="text-lg font-light text-gray-800 group-hover:text-white mb-1 transition-colors duration-300">Diego Castro</h3>
+                        <p class="text-yellow-500 group-hover:text-yellow-300 text-sm mb-2 transition-colors duration-300">Gerente</p>
+                        <p class="text-gray-500 group-hover:text-white/80 text-xs font-light transition-colors duration-300">Atención al cliente</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visión y Misión -->
+    <section id="vision" class="py-16 md:py-24 bg-white overflow-x-hidden" data-aos="zoom-in-up" data-aos-duration="800" data-aos-once="true">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-light text-gray-800 mb-12">
+                    Visión & Misión
+                </h2>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                    <!-- Visión -->
+                    <div class="text-center" data-aos="fade-right" data-aos-delay="100">
+                        <h3 class="text-2xl font-medium text-blue-600 mb-6">Visión</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            Ser el restaurante de especialidades marinas más reconocido del país, ofreciendo una experiencia culinaria única que celebre la riqueza de nuestro mar peruano.
+                        </p>
+                    </div>
+
+                    <!-- Misión -->
+                    <div class="text-center" data-aos="fade-left" data-aos-delay="200">
+                        <h3 class="text-2xl font-medium text-yellow-600 mb-6">Misión</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            Brindar experiencias gastronómicas excepcionales, combinando tradición peruana con técnicas modernas y productos frescos del mar.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer mejorado -->
+    <footer id="contacto" class="bg-blue-900 text-white py-12 md:py-16 overflow-x-hidden">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+                <!-- Información de contacto -->
+                <div>
+                    <h3 class="text-2xl font-light text-yellow-400 mb-6">Contacto</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-map-marker-alt text-yellow-400"></i>
+                            <div>
+                                <p class="font-light">Av. La Marina 2050</p>
+                                <p class="text-sm text-gray-300">Pueblo Libre, Lima - Perú</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-yellow-400"></i>
+                            <div>
+                                <p class="font-light">+51 1 234-5678</p>
+                                <p class="text-sm text-gray-300">WhatsApp: +51 987 654 321</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-yellow-400"></i>
+                            <p class="font-light">info@marysabor.pe</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Horarios -->
+                <div>
+                    <h3 class="text-2xl font-light text-yellow-400 mb-6">Horarios</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="font-light">Lunes - Jueves</span>
+                            <span class="text-gray-300">11:00 AM - 10:00 PM</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="font-light">Viernes - Sábado</span>
+                            <span class="text-gray-300">11:00 AM - 11:00 PM</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="font-light">Domingo</span>
+                            <span class="text-gray-300">11:00 AM - 9:00 PM</span>
+                        </div>
+                        <div class="mt-4 p-3 bg-yellow-600/20 rounded-lg">
+                            <p class="text-sm text-yellow-200">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                Reservas recomendadas para fines de semana
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Redes sociales -->
+                <div>
+                    <h3 class="text-2xl font-light text-yellow-400 mb-6">Síguenos</h3>
+                    <div class="space-y-4">
+                        <a href="#" class="flex items-center space-x-3 hover:text-yellow-400 transition-colors group">
+                            <div class="w-10 h-10 bg-blue-700 rounded-full flex items-center justify-center group-hover:bg-blue-800 transition-colors">
+                                <i class="fab fa-facebook-f"></i>
+                            </div>
+                            <span class="font-light">Mar & Sabor Restaurante</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-3 hover:text-yellow-400 transition-colors group">
+                            <div class="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center group-hover:bg-pink-700 transition-colors">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <span class="font-light">@marysabor_pe</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-3 hover:text-yellow-400 transition-colors group">
+                            <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center group-hover:bg-green-700 transition-colors">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <span class="font-light">WhatsApp Pedidos</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-3 hover:text-yellow-400 transition-colors group">
+                            <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center group-hover:bg-red-700 transition-colors">
+                                <i class="fab fa-youtube"></i>
+                            </div>
+                            <span class="font-light">Mar & Sabor TV</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mapa y copyright -->
+            <div class="mt-12 pt-8 border-t border-blue-700">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h4 class="text-lg font-light text-yellow-400 mb-4">Encuéntranos</h4>
+                        <div class="bg-blue-800 p-4 rounded-lg">
+                            <p class="text-sm text-gray-300 mb-2">
+                                <i class="fas fa-map-marker-alt text-yellow-400 mr-2"></i>
+                                A 2 cuadras del Centro Comercial Plaza San Miguel
+                            </p>
+                            <p class="text-sm text-gray-300">
+                                <i class="fas fa-car text-yellow-400 mr-2"></i>
+                                Estacionamiento disponible
+                            </p>
+                        </div>
+                    </div>
+                    <div class="text-center md:text-right">
+                        <p class="text-sm text-gray-400">
+                            © 2024 Mar & Sabor. Todos los derechos reservados.
+                        </p>
+                        <p class="text-xs text-gray-500 mt-2">
+                            Desarrollado con ❤️ para los amantes del buen sabor marino
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Variables globales
+        let currentTestimonial = 0;
+        const totalTestimonials = 5;
+
+        // Funciones del menú
+        function toggleMenu() {
+            const menuPanel = document.getElementById('menuPanel');
+            const menuIcon = document.getElementById('menuIcon');
+            
+            if (menuPanel.classList.contains('hidden')) {
+                menuPanel.classList.remove('hidden');
+                menuIcon.textContent = '✕';
+            } else {
+                closeMenu();
+            }
+        }
+
+        function closeMenu() {
+            const menuPanel = document.getElementById('menuPanel');
+            const menuIcon = document.getElementById('menuIcon');
+            
+            menuPanel.classList.add('hidden');
+            menuIcon.textContent = '☰';
+        }
+        
+        function handleHeaderScroll() {
+            const header = document.getElementById('mainHeader');
+            const logoText = document.getElementById('logoText');
+            const menuButton = document.getElementById('menuButton');
+            const nosotrosSection = document.getElementById('nosotros');
+            
+            // Obtener la posición de la sección Nosotros
+            const nosotrosTop = nosotrosSection ? nosotrosSection.getBoundingClientRect().top + window.scrollY : window.innerHeight;
+            const scrolled = window.scrollY >= nosotrosTop - 80; // Cambiar 80px antes de llegar
+            
+            if (scrolled) {
+                header.classList.add('bg-white', 'shadow-xl');
+                header.classList.remove('bg-transparent');
+                logoText.classList.add('text-blue-700');
+                logoText.classList.remove('text-white');
+                menuButton.classList.add('bg-blue-700', 'hover:bg-blue-800');
+                menuButton.classList.remove('bg-white/20', 'backdrop-blur-sm', 'hover:bg-white/30');
+            } else {
+                header.classList.remove('bg-white', 'shadow-xl');
+                header.classList.add('bg-transparent');
+                logoText.classList.remove('text-blue-700');
+                logoText.classList.add('text-white');
+                menuButton.classList.remove('bg-blue-700', 'hover:bg-blue-800');
+                menuButton.classList.add('bg-white/20', 'backdrop-blur-sm', 'hover:bg-white/30');
+            }
+        }
+
+        // Funciones del carrusel de testimonios        
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % totalTestimonials;
+            updateTestimonialSlider();
+        }
+
+        function previousTestimonial() {
+            currentTestimonial = (currentTestimonial - 1 + totalTestimonials) % totalTestimonials;
+            updateTestimonialSlider();
+        }
+
+        function goToTestimonial(index) {
+            currentTestimonial = index;
+            updateTestimonialSlider();
+        }
+
+        // Auto-scroll del carrusel cada 3 segundos
+        function startTestimonialAutoScroll() {
+            setInterval(() => {
+                nextTestimonial();
+            }, 3000);
+        }
+
+        function updateTestimonialSlider() {
+            const track = document.getElementById('testimonialTrack');
+            const indicators = document.querySelectorAll('.testimonial-indicator');
+            
+            if (track) {
+                // Move by 20% of track width per testimonial (since each slide is 20% wide)
+                const translateX = -(currentTestimonial * 20);
+                track.style.transform = `translateX(${translateX}%)`;
+                console.log(`Testimonial ${currentTestimonial}, translateX: ${translateX}%`);
+            }
+            
+            // Update indicators
+            indicators.forEach((indicator, index) => {
+                if (indicator) {
+                    if (index === currentTestimonial) {
+                        indicator.classList.add('active');
+                        indicator.classList.remove('bg-gray-300');
+                        indicator.classList.add('bg-blue-700');
+                    } else {
+                        indicator.classList.remove('active');
+                        indicator.classList.remove('bg-blue-700');
+                        indicator.classList.add('bg-gray-300');
+                    }
+                }
+            });
+        }
+
+        // Funciones de la galería
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            
+            modal.style.display = 'block';
+            modalImg.src = imageSrc;
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+        }
+        
+        // Variables de carruseles
+        let currentGallerySlide = 0;
+        const totalGallerySlides = 3;
+        let currentTeamSlide = 0;
+        const totalTeamSlides = 3;
+        
+        // Funciones del carrusel móvil de galería
+        let currentMobileGallerySlide = 0;
+        let totalMobileGallerySlides = 15;
+        
+        // Función para corregir rutas de imágenes
+        function fixImagePaths() {
+            const images = document.querySelectorAll('.mobile-gallery-slide img');
+            images.forEach((img, index) => {
+                const originalSrc = img.src;
+                
+                // Si la ruta es absoluta del sistema, corregirla
+                if (originalSrc.includes('file:///') || originalSrc.includes('F:/WebsFreelo')) {
+                    const imageName = originalSrc.split('/').pop();
+                    const newSrc = `Media/images/${imageName}`;
+                    img.src = newSrc;
+                    console.log(`🔧 Fixed image ${index + 1}: ${originalSrc} → ${newSrc}`);
+                }
+            });
+        }
+        
+        // Initialize mobile gallery
+        function initializeMobileGallery() {
+            console.log('=== INITIALIZING MOBILE GALLERY ===');
+            
+            // Primero corregir rutas de imágenes
+            fixImagePaths();
+            
+            const slides = document.querySelectorAll('.mobile-gallery-slide');
+            totalMobileGallerySlides = slides.length;
+            currentMobileGallerySlide = 0;
+            
+            console.log(`Found ${totalMobileGallerySlides} slides in DOM`);
+            
+            if (slides.length === 0) {
+                console.error('FATAL ERROR: No mobile gallery slides found in DOM!');
+                console.log('Looking for elements with class: .mobile-gallery-slide');
+                return 0;
+            }
+            
+            // Verificar cada slide y su imagen
+            slides.forEach((slide, index) => {
+                const img = slide.querySelector('img');
+                const galleryItem = slide.querySelector('.gallery-item');
+                
+                console.log(`Slide ${index + 1}:`);
+                console.log('  - Has gallery-item:', !!galleryItem);
+                console.log('  - Has img:', !!img);
+                
+                if (img) {
+                    console.log('  - Image src:', img.src);
+                    console.log('  - Image alt:', img.alt);
+                    
+                    // Verificar si la ruta es problemática
+                    if (img.src.includes('file:///') || img.src.includes('F:/WebsFreelo')) {
+                        console.error(`  🚨 PROBLEMATIC PATH DETECTED: ${img.src}`);
+                        const imageName = img.src.split('/').pop();
+                        const correctedPath = `Media/images/${imageName}`;
+                        console.log(`  🔧 Should be: ${correctedPath}`);
+                    }
+                    
+                    // Verificar si la imagen existe
+                    const testImg = new Image();
+                    testImg.onload = function() {
+                        console.log(`  ✓ Image ${index + 1} loads successfully`);
+                    };
+                    testImg.onerror = function() {
+                        console.error(`  ✗ Image ${index + 1} FAILED to load: ${img.src}`);
+                        console.error(`  📍 Try checking if file exists at: ${img.src}`);
+                        
+                        // Intentar con una imagen por defecto o mostrar error visual
+                        img.style.backgroundColor = '#f0f0f0';
+                        img.style.border = '2px solid red';
+                        img.alt = 'Error: Imagen no encontrada';
+                    };
+                    testImg.src = img.src;
+                } else {
+                    console.error(`  ✗ Slide ${index + 1} has no image!`);
+                }
+                
+                // Asegurar que solo el primer slide esté activo
+                if (index === 0) {
+                    slide.classList.add('active');
+                    console.log('  - Set as ACTIVE (first slide)');
+                } else {
+                    slide.classList.remove('active');
+                    console.log('  - Set as inactive');
+                }
+            });
+            
+            console.log('=== INITIALIZATION COMPLETE ===');
+            return totalMobileGallerySlides;
+        }
+        
+        function nextMobileGallerySlide() {
+            console.log('🔄 Next button clicked');
+            
+            const slides = document.querySelectorAll('.mobile-gallery-slide');
+            if (slides.length === 0) {
+                console.error('ERROR: No slides found for navigation');
+                return;
+            }
+            
+            totalMobileGallerySlides = slides.length;
+            const oldSlide = currentMobileGallerySlide;
+            
+            currentMobileGallerySlide = (currentMobileGallerySlide + 1) % totalMobileGallerySlides;
+            
+            console.log(`➡️ NEXT: ${oldSlide + 1} → ${currentMobileGallerySlide + 1} of ${totalMobileGallerySlides}`);
+            updateMobileGalleryCarousel();
+        }
+        
+        function prevMobileGallerySlide() {
+            console.log('🔄 Previous button clicked');
+            
+            const slides = document.querySelectorAll('.mobile-gallery-slide');
+            if (slides.length === 0) {
+                console.error('ERROR: No slides found for navigation');
+                return;
+            }
+            
+            totalMobileGallerySlides = slides.length;
+            const oldSlide = currentMobileGallerySlide;
+            
+            currentMobileGallerySlide = (currentMobileGallerySlide - 1 + totalMobileGallerySlides) % totalMobileGallerySlides;
+            
+            console.log(`⬅️ PREV: ${oldSlide + 1} → ${currentMobileGallerySlide + 1} of ${totalMobileGallerySlides}`);
+            updateMobileGalleryCarousel();
+        }
+        
+        function goToMobileGallerySlide(index) {
+            if (index >= 0 && index < totalMobileGallerySlides) {
+                currentMobileGallerySlide = index;
+                updateMobileGalleryCarousel();
+            }
+        }
+        
+        function updateMobileGalleryCarousel() {
+            const slides = document.querySelectorAll('.mobile-gallery-slide');
+            const dots = document.querySelectorAll('.mobile-gallery-dot');
+            
+            // Actualizar conteo dinámico
+            totalMobileGallerySlides = slides.length;
+            
+            console.log('=== MOBILE GALLERY UPDATE ===');
+            console.log('Total slides found:', slides.length);
+            console.log('Current slide index:', currentMobileGallerySlide);
+            
+            if (slides.length === 0) {
+                console.error('ERROR: No mobile gallery slides found!');
+                return;
+            }
+            
+            // Ensure current slide is within bounds
+            if (currentMobileGallerySlide >= totalMobileGallerySlides) {
+                console.warn('Current slide out of bounds, resetting to 0');
+                currentMobileGallerySlide = 0;
+            }
+            if (currentMobileGallerySlide < 0) {
+                console.warn('Current slide negative, setting to last slide');
+                currentMobileGallerySlide = totalMobileGallerySlides - 1;
+            }
+            
+            // Show/hide slides using active class
+            let activeSlideFound = false;
+            slides.forEach((slide, index) => {
+                const img = slide.querySelector('img');
+                const imgSrc = img ? img.src : 'No image';
+                
+                if (index === currentMobileGallerySlide) {
+                    slide.classList.add('active');
+                    activeSlideFound = true;
+                    console.log(`✓ ACTIVE SLIDE ${index + 1}: ${img ? img.alt : 'No alt'} - ${imgSrc}`);
+                    
+                    // Verificar si la imagen se carga correctamente
+                    if (img) {
+                        img.onerror = function() {
+                            console.error(`ERROR: Failed to load image: ${this.src}`);
+                        };
+                        img.onload = function() {
+                            console.log(`✓ Image loaded successfully: ${this.src}`);
+                        };
+                    }
+                } else {
+                    slide.classList.remove('active');
+                    console.log(`  Hidden slide ${index + 1}: ${img ? img.alt : 'No alt'}`);
+                }
+            });
+            
+            if (!activeSlideFound) {
+                console.error('ERROR: No active slide set!');
+            }
+            
+            // Update indicators
+            dots.forEach((dot, index) => {
+                if (index === currentMobileGallerySlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+            
+            console.log('=== UPDATE COMPLETE ===');
+        }
+        
+        // Funciones del carrusel de equipo
+        function nextTeamSlide() {
+            currentTeamSlide = (currentTeamSlide + 1) % totalTeamSlides;
+            updateTeamCarousel();
+        }
+        
+        function prevTeamSlide() {
+            currentTeamSlide = (currentTeamSlide - 1 + totalTeamSlides) % totalTeamSlides;
+            updateTeamCarousel();
+        }
+        
+        function goToTeamSlide(index) {
+            currentTeamSlide = index;
+            updateTeamCarousel();
+        }
+        
+        function updateTeamCarousel() {
+            const carousel = document.getElementById('teamCarousel');
+            const dots = document.querySelectorAll('.team-dot');
+            
+            if (carousel && window.innerWidth < 768) {
+                carousel.style.transform = `translateX(-${currentTeamSlide * 260}px)`;
+            }
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentTeamSlide);
+            });
+        }
+        
+        // Funciones del libro navegable
+        let currentPage = 0;
+        const totalPages = 7;
+        
+        // Inicializar botones de navegación
+        function initBookNavigation() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (prevBtn) {
+                prevBtn.style.display = 'none'; // Primera página, ocultar anterior
+                prevBtn.style.visibility = 'visible';
+            }
+            if (nextBtn) {
+                nextBtn.style.display = 'flex'; // Mostrar siguiente si hay más páginas
+                nextBtn.style.visibility = 'visible';
+                nextBtn.style.opacity = '1';
+            }
+        }
+        
+        function nextPage() {
+            if (currentPage < totalPages - 1) {
+                currentPage++;
+                updateBookPage();
+            }
+        }
+        
+        function prevPage() {
+            if (currentPage > 0) {
+                currentPage--;
+                updateBookPage();
+            }
+        }
+        
+        function goToPage(pageIndex) {
+            if (pageIndex >= 0 && pageIndex < totalPages) {
+                currentPage = pageIndex;
+                updateBookPage();
+            }
+        }
+        
+        function updateBookPage() {
+            const pages = document.querySelectorAll('.book-page');
+            const dots = document.querySelectorAll('.page-dot');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            // Ocultar todas las páginas
+            pages.forEach((page, index) => {
+                page.classList.remove('active');
+                if (index === currentPage) {
+                    page.classList.add('active');
+                }
+            });
+            
+            // Actualizar indicadores
+            dots.forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (index === currentPage) {
+                    dot.classList.add('active');
+                }
+            });
+            
+            // Controlar visibilidad de botones
+            if (prevBtn) {
+                prevBtn.style.display = currentPage === 0 ? 'none' : 'flex';
+            }
+            if (nextBtn) {
+                nextBtn.style.display = currentPage === totalPages - 1 ? 'none' : 'flex';
+            }
+        }
+
+
+        
+
+        
+        
+        
+        // Crear indicadores para galería mobile
+        function createMobileGalleryIndicators() {
+            const slides = document.querySelectorAll('.mobile-gallery-slide');
+            const slideCount = slides.length;
+            const container = document.getElementById('mobileGalleryIndicators');
+            
+            if (container) {
+                container.innerHTML = '';
+                for (let i = 0; i < slideCount; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = `mobile-gallery-dot ${i === 0 ? 'active' : ''}`;
+                    dot.onclick = () => goToMobileGallerySlide(i);
+                    container.appendChild(dot);
+                }
+                console.log(`Generated ${slideCount} indicators for mobile gallery`);
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize AOS library
+            AOS.init({
+                duration: 800,
+                easing: 'ease-out',
+                once: true,
+                offset: 100,
+                delay: 0,
+                anchorPlacement: 'top-bottom'
+            });
+            
+            // Cerrar modal al hacer click en la X
+            document.querySelector('.close').addEventListener('click', closeModal);
+            
+            // Cerrar modal al hacer click fuera de la imagen
+            document.getElementById('imageModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+
+            // Inicializar carta y carruseles
+            setTimeout(() => {
+                // Inicializar la carta
+                initBookNavigation();
+                updateBookPage();
+                
+                // Inicializar galería mobile
+                console.log('🚀 Starting mobile gallery initialization...');
+                
+                // Verificar elementos básicos primero
+                const track = document.getElementById('mobileGalleryTrack');
+                const carousel = document.querySelector('.mobile-gallery-carousel');
+                const gallerySection = document.getElementById('galeria');
+                
+                console.log('DOM Elements Check:');
+                console.log('  - Gallery section:', !!gallerySection);
+                console.log('  - Mobile carousel:', !!carousel);
+                console.log('  - Gallery track:', !!track);
+                
+                if (!track) {
+                    console.error('FATAL: Mobile gallery track not found!');
+                    return;
+                }
+                
+                const slideCount = initializeMobileGallery();
+                
+                if (slideCount === 0) {
+                    console.error('FATAL: No slides initialized!');
+                    return;
+                }
+                
+                // Verificar todas las rutas de imágenes después de la inicialización
+                setTimeout(() => {
+                    const brokenImages = document.querySelectorAll('.mobile-gallery-slide img');
+                    let brokenCount = 0;
+                    
+                    brokenImages.forEach((img, index) => {
+                        if (img.complete && img.naturalHeight === 0) {
+                            brokenCount++;
+                            console.error(`🚨 Broken image detected at slide ${index + 1}: ${img.src}`);
+                        }
+                    });
+                    
+                    if (brokenCount > 0) {
+                        console.error(`🚨 TOTAL BROKEN IMAGES: ${brokenCount} out of ${brokenImages.length}`);
+                    } else {
+                        console.log(`✅ All ${brokenImages.length} images are loading correctly`);
+                    }
+                }, 1000);
+                
+                console.log(`✓ Successfully initialized ${slideCount} slides`);
+                
+                createMobileGalleryIndicators();
+                updateMobileGalleryCarousel();
+                
+                // Verificar controles
+                const prevBtn = document.querySelector('.mobile-gallery-prev');
+                const nextBtn = document.querySelector('.mobile-gallery-next');
+                console.log('Navigation buttons:');
+                console.log('  - Previous button:', !!prevBtn);
+                console.log('  - Next button:', !!nextBtn);
+                
+                console.log('🎉 Mobile gallery initialization complete!');
+                
+                if (typeof updateTestimonialSlider === 'function') {
+                    updateTestimonialSlider();
+                }
+                if (typeof updateTeamCarousel === 'function') {
+                    updateTeamCarousel();
+                }
+            }, 500);
+            
+            // Auto-avanzar testimonios cada 4 segundos
+            setInterval(() => {
+                nextTestimonial();
+            }, 4000);
+            
+            // Initialize testimonial slider
+            updateTestimonialSlider();
+            
+            // Ensure mobile gallery navigation works
+            setTimeout(() => {
+                const mobileNavPrev = document.querySelector('.mobile-gallery-prev');
+                const mobileNavNext = document.querySelector('.mobile-gallery-next');
+                
+                console.log('Mobile nav buttons found:', !!mobileNavPrev, !!mobileNavNext);
+                
+                if (mobileNavPrev) {
+                    mobileNavPrev.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        console.log('Previous button clicked, current slide:', currentMobileGallerySlide);
+                        prevMobileGallerySlide();
+                    });
+                }
+                
+                if (mobileNavNext) {
+                    mobileNavNext.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        console.log('Next button clicked, current slide:', currentMobileGallerySlide);
+                        nextMobileGallerySlide();
+                    });
+                }
+                
+                // Also add touch/swipe support for mobile gallery
+                const carousel = document.querySelector('.mobile-gallery-carousel');
+                if (carousel && 'ontouchstart' in window) {
+                    let startX = 0;
+                    let endX = 0;
+                    
+                    carousel.addEventListener('touchstart', function(e) {
+                        startX = e.touches[0].clientX;
+                    });
+                    
+                    carousel.addEventListener('touchend', function(e) {
+                        endX = e.changedTouches[0].clientX;
+                        const diff = startX - endX;
+                        
+                        if (Math.abs(diff) > 50) { // Minimum swipe distance
+                            if (diff > 0) {
+                                nextMobileGallerySlide();
+                            } else {
+                                prevMobileGallerySlide();
+                            }
+                        }
+                    });
+                }
+            }, 800);
+            
+            // Add event listeners for mobile gallery navigation as backup
+            const mobileNavPrev = document.querySelector('.mobile-gallery-prev');
+            const mobileNavNext = document.querySelector('.mobile-gallery-next');
+            
+            if (mobileNavPrev) {
+                mobileNavPrev.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Previous button clicked');
+                    prevMobileGallerySlide();
+                });
+            }
+            
+            if (mobileNavNext) {
+                mobileNavNext.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Next button clicked');
+                    nextMobileGallerySlide();
+                });
+            }
+
+            // Animación del ícono del menú
+            const menuIcon = document.getElementById('menuIcon');
+            document.querySelector('.menu-btn').addEventListener('mouseenter', function() {
+                menuIcon.style.transform = 'rotate(90deg)';
+            });
+            document.querySelector('.menu-btn').addEventListener('mouseleave', function() {
+                menuIcon.style.transform = 'rotate(0deg)';
+            });
+
+            // Optimized scroll handling
+            window.addEventListener('scroll', function() {
+                closeMenu();
+                handleHeaderScroll();
+            }, { passive: true });
+            
+            // Refresh AOS on resize
+            window.addEventListener('resize', function() {
+                AOS.refresh();
+            }, { passive: true });
+            
+            // Inicializar header transparente y animaciones
+            handleHeaderScroll();
+            
+            // Inicializar galería móvil
+            const actualSlideCount = initializeMobileGallery();
+            
+            // Generar indicadores para galería móvil
+            const mobileIndicators = document.getElementById('mobileGalleryIndicators');
+            if (mobileIndicators) {
+                mobileIndicators.innerHTML = '';
+                for (let i = 0; i < actualSlideCount; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = `mobile-gallery-dot ${i === 0 ? 'active' : ''}`;
+                    dot.onclick = () => goToMobileGallerySlide(i);
+                    mobileIndicators.appendChild(dot);
+                }
+                console.log(`Generated ${actualSlideCount} indicators`);
+            }
+            
+            // Actualizar galería móvil inicial
+            updateMobileGalleryCarousel();
+            
+            // Initial animation check
+            setTimeout(() => {
+                animateOnScroll();
+            }, 100);
+            
+            // Add intersection observer for better performance
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && !entry.target.classList.contains('visible')) {
+                            entry.target.classList.add('visible');
+                            
+                            // Optimized child animations
+                            const children = entry.target.querySelectorAll('h2, h3, p');
+                            children.forEach((child, index) => {
+                                if (index < 3) { // Limit animations for performance
+                                    child.style.opacity = '0';
+                                    child.style.transform = 'translateY(20px)';
+                                    child.style.transition = 'all 0.5s ease-out';
+                                    
+                                    setTimeout(() => {
+                                        child.style.opacity = '1';
+                                        child.style.transform = 'translateY(0)';
+                                    }, index * 100 + 300);
+                                }
+                            });
+                        }
+                    });
+                }, {
+                    threshold: 0.2,
+                    rootMargin: '0px 0px -100px 0px'
+                });
+                
+                document.querySelectorAll('.section-animate').forEach(section => {
+                    observer.observe(section);
+                });
+            } else {
+                // Fallback for older browsers
+                animateOnScroll();
+            }
+
+            // Cerrar modal con tecla Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+            
+            // Inicializar todo inmediatamente sin animaciones problemáticas
+            document.body.style.opacity = '1';
+            
+            // Simplified section initialization
+            document.querySelectorAll('.section-animate').forEach((element, index) => {
+                // Set initial state for animation
+                element.style.opacity = '0';
+                element.style.visibility = 'visible';
+                
+                if (element.classList.contains('animate-right')) {
+                    element.style.transform = 'translateX(30px)';
+                } else {
+                    element.style.transform = 'translateY(30px)';
+                }
+            });
+            
+            // Llamar animateOnScroll una vez para inicializar
+            animateOnScroll();
+        });
+
+        // Smooth scroll mejorado para la navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
